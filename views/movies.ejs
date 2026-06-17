@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Collection</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/movies.css">
+</head>
+<body>
+    <main class="movies-page">
+        <section class="page-header">
+            <div>
+                <a href="/" class="small-link">Home</a>
+                <span class="eyebrow">Movie Library</span>
+                <h1>Your Movie Collection</h1>
+            </div>
+            <a href="/add-movie" class="btn btn-dark">Add Movie</a>
+        </section>
+
+        <section class="movie-grid">
+            <% if(movies.length > 0){ %>
+                <% movies.forEach(movie => { %>
+                    <article class="movie-card">
+                        <div class="movie-image-box">
+                            <% if(movie.image){ %>
+                                <img src="/images/<%= movie.image %>" alt="<%= movie.title %>" class="movie-image">
+                            <% } else { %>
+                                <div class="movie-letter"><%= movie.title.charAt(0).toUpperCase() %></div>
+                            <% } %>
+                        </div>
+
+                        <div class="movie-card-content">
+                            <span class="movie-genre"><%= movie.genre %></span>
+                            <h3><%= movie.title %></h3>
+                            <p>Release Year <strong><%= movie.releaseYear %></strong></p>
+
+                            <div class="movie-actions">
+                                <a href="/view/<%= movie._id %>" class="card-link view-link">View</a>
+                                <a href="/edit/<%= movie._id %>" class="card-link edit-link">Edit</a>
+                                <a href="/delete/<%= movie._id %>" class="card-link delete-link" onclick="return confirmDelete()">Delete</a>
+                            </div>
+                        </div>
+                    </article>
+                <% }) %>
+            <% } else { %>
+                <div class="empty-card">
+                    <span class="eyebrow">No Movies</span>
+                    <h2>No records found</h2>
+                    <p>Add your first movie and start building your collection.</p>
+                    <a href="/add-movie" class="btn btn-dark">Add Movie</a>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <script>
+        function confirmDelete() {
+            return confirm("Are you sure you want to delete this movie?");
+        }
+    </script>
+</body>
+</html>

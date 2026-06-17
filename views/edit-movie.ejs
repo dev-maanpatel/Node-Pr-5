@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Movie</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/edit-movie.css">
+</head>
+<body>
+    <main class="edit-page">
+        <section class="edit-shell">
+            <div class="edit-preview">
+                <% if(movie.image){ %>
+                    <img src="/images/<%= movie.image %>" alt="Movie Image">
+                <% } else { %>
+                    <div class="edit-letter"><%= movie.title.charAt(0).toUpperCase() %></div>
+                <% } %>
+            </div>
+
+            <div class="edit-content">
+                <div class="edit-heading">
+                    <div>
+                        <a href="/movies" class="small-link">Back</a>
+                        <span class="eyebrow">Update Record</span>
+                        <h1>Edit Movie</h1>
+                    </div>
+                    <a href="/view/<%= movie._id %>" class="btn btn-light">View</a>
+                </div>
+
+                <form class="edit-form" action="/update/<%= movie._id %>" method="POST" enctype="multipart/form-data" onsubmit="return confirmUpdate()">
+                    <label>
+                        <span>Movie Title</span>
+                        <input type="text" name="title" value="<%= movie.title %>" required>
+                    </label>
+
+                    <label>
+                        <span>Genre</span>
+                        <input type="text" name="genre" value="<%= movie.genre %>" required>
+                    </label>
+
+                    <label>
+                        <span>Release Year</span>
+                        <input type="number" name="releaseYear" value="<%= movie.releaseYear %>" required>
+                    </label>
+
+                    <label class="file-field">
+                        <span>Change Image</span>
+                        <input type="file" name="image" accept="image/*">
+                    </label>
+
+                    <button type="submit" class="btn btn-dark">Update Movie</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function confirmUpdate() {
+            return confirm("Are you sure you want to update this movie?");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/view-movie.css">
+</head>
+<body>
+    <main class="details-page">
+        <section class="details-shell">
+            <div class="details-image-wrap">
+                <% if(movie.image){ %>
+                    <img src="/images/<%= movie.image %>" alt="<%= movie.title %>" class="details-image">
+                <% } else { %>
+                    <div class="details-letter"><%= movie.title.charAt(0).toUpperCase() %></div>
+                <% } %>
+            </div>
+
+            <div class="details-content">
+                <a href="/movies" class="small-link">Back to Collection</a>
+                <span class="eyebrow">Movie Details</span>
+                <h1><%= movie.title %></h1>
+                <div class="info-row">
+                    <div class="info-card">
+                        <span>Genre</span>
+                        <strong><%= movie.genre %></strong>
+                    </div>
+                    <div class="info-card">
+                        <span>Release Year</span>
+                        <strong><%= movie.releaseYear %></strong>
+                    </div>
+                </div>
+
+                <div class="details-actions">
+                    <a href="/edit/<%= movie._id %>" class="btn btn-dark">Edit Movie</a>
+                    <a href="/movies" class="btn btn-light">All Movies</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

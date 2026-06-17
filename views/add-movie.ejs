@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movie</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/add-movie.css">
+</head>
+<body>
+    <main class="form-page">
+        <section class="form-shell">
+            <div class="form-side">
+                <a href="/" class="small-link">Home</a>
+                <span class="eyebrow">New Record</span>
+                <h1>Add Movie</h1>
+                <a href="/movies" class="btn btn-light">View Movies</a>
+            </div>
+
+            <form class="movie-form" action="/save-movie" method="POST" enctype="multipart/form-data">
+                <label>
+                    <span>Movie Title</span>
+                    <input type="text" name="title" placeholder="Enter movie title" required>
+                </label>
+
+                <label>
+                    <span>Genre</span>
+                    <input type="text" name="genre" placeholder="Action, Drama, Comedy" required>
+                </label>
+
+                <label>
+                    <span>Release Year</span>
+                    <input type="number" name="releaseYear" placeholder="2026" required>
+                </label>
+
+                <label class="file-field">
+                    <span>Movie Image</span>
+                    <input type="file" name="image" accept="image/*">
+                </label>
+
+                <button type="submit" class="btn btn-dark">Save Movie</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
